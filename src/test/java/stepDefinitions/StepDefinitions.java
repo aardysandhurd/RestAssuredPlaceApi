@@ -29,7 +29,6 @@ public class StepDefinitions extends Utils {
 
     @Given("Add Place Payload with {string} {string} {string}")
     public void add_place_payload_with(String name, String lang, String address) {
-        System.out.println("Started");
         reqSp=   given().spec(reqspec()).body(dataBuilder.addPlacePayLoad(address, name, lang)).log().all();
     }
     @When("user calls {string} with {string} http request")
@@ -37,13 +36,11 @@ public class StepDefinitions extends Utils {
         ApiResources resource = ApiResources.valueOf(api);
         respSp = new ResponseSpecBuilder().expectStatusCode(200).expectContentType(ContentType.JSON).build();
        resp = methodProcessor(reqSp, resource, method);
-       System.out.println("Response: " + resp.body().asString());
 
     }
     @Then("Api call got success with status code {int}")
     public void api_call_got_success_with_status_code(Integer int1) {
         // Write code here that turns the phrase above into concrete actions
-        System.out.println(resp.body().asPrettyString());
         Assert.assertEquals(200, resp.getStatusCode());
     }
    @Then("{string} in response body is {string}")
@@ -54,7 +51,6 @@ public class StepDefinitions extends Utils {
     @And("verify place_id created is mapped to {string} using {string}")
     public void verifyPlace_idCreatedIsMapped(String ExpectedName, String endPoint) {
      placeId = getJsonPathValueByKey(resp, "place_id");
-        System.out.println("placeId: " + placeId);
     reqSp =  given().spec(reqspec()).queryParam("place_id",placeId);
     user_calls_with_http_request(endPoint, "GET");
     String nameInApi=getJsonPathValueByKey(resp, "name");
@@ -64,8 +60,6 @@ public class StepDefinitions extends Utils {
 
     @Given("DeletePlace Payload")
     public void delete_place_payload() {
-        System.out.println("DeletePlace Payload step is being executed! "+ placeId);
-        System.out.println("Deleting place with ID: " + placeId);
         reqSp = given().spec(reqspec()).body(dataBuilder.deleteRequestPayload(placeId));
     }
 

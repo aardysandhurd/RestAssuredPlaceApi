@@ -38,13 +38,12 @@ public class Utils {
     public  static String getPropertyByKey(String key) {
         Properties prop = new Properties();
         try {
-            System.out.println(System.getProperty("user.dir"));
             FileInputStream fin = new FileInputStream(System.getProperty("user.dir") + "/src/test/java/resources/GlobalProperties.properties");
 
             prop.load(fin);
 
         } catch (FileNotFoundException fed) {
-            System.out.println("No file found");
+            // No file found
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
